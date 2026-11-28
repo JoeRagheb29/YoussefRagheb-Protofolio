@@ -5,6 +5,7 @@ import EventSystem from '../assets/event-attendance-system.png'
 import mohamedWael from '../assets/mohamed-wael.png'
 import portfolio from '../assets/myPortfolio.png'
 import apartmentsHub from '../assets/apartmentsHub.png'
+import Habit from '../assets/Habit.png'
 
 function Projects() {
   const { isDark } = useTheme()
@@ -27,6 +28,13 @@ function Projects() {
   }, []);
 
   const projects = [
+    {
+      title: "Daily Habit Tracker",
+      description: "A dynamic habit-tracking platform designed to help users build and maintain daily routines through an intuitive interface. It enables users to create, manage, and filter habits by category and frequency. Features contract-first API design with OpenAPI, secure JWT authentication, JPA Specification dynamic queries, and interactive progress analytics with streak tracking.",
+      tags: ["React", "JAVA", "Spring Boot", "H2", "JWT", "Vercel", "Responsive Design"],
+      image: Habit,
+      href:"https://github.com/JoeRagheb29/habit-tracker-front-app"
+    },
     {
       title: "ApartmentsHub - Apartment rental platform",
       description: "A comprehensive rental platform connecting apartment owners and tenants with a modern, user-friendly interface. It enables apartment owners to list properties and tenants to search, view, and rent apartments. Features role-based access control, real-time image management with Cloudinary integration.",

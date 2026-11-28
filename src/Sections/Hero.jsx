@@ -2,6 +2,7 @@ import React, { useState, useEffect } from 'react'
 import { useTheme } from '../context/useTheme'
 import joe from '../assets/master-photo3.jpeg'
 import '../styles/hero.css'
+import CV from '../assets/Youssef_Ragheb_CV.pdf'
 
 function Hero() {
   const { isDark } = useTheme()
@@ -48,16 +49,27 @@ function Hero() {
           </p>
           
           <div className='animate-fadeInDown' style={{animationDelay: '1s'}}>
-            <button className='group relative bg-linear-to-r from-blue-600
-              to-cyan-600 hover:from-blue-700 hover:to-cyan-700 text-white 
-              font-semibold py-3 sm:py-4 px-8 sm:px-10 rounded-lg flex items-center
-              justify-center lg:justify-start gap-2 transition-all duration-300 
-              mx-auto lg:mx-0 shadow-lg hover:shadow-blue-500/50 hover:scale-105 overflow-hidden'>
+            <div className='flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4'>
+              <a href='#projects' className='group relative bg-linear-to-r from-blue-600
+                to-cyan-600 hover:from-blue-700 hover:to-cyan-700 text-white 
+                font-semibold py-3 sm:py-4 px-8 sm:px-10 rounded-lg flex items-center
+                justify-center gap-2 transition-all duration-300 
+                shadow-lg hover:shadow-blue-500/50 hover:scale-105 overflow-hidden'>
 
-              <a href='#projects' className='relative z-10'>View My Work</a>
-              <span className='relative z-10 animate-bounce'>↓</span>
-              <div className='absolute inset-0 bg-linear-to-r from-cyan-600 to-blue-600 opacity-0 group-hover:opacity-100 transition-opacity duration-300'></div>
-            </button>
+                <span className='relative z-10'>View My Work</span>
+                <span className='relative z-10 animate-bounce'>↓</span>
+                <div className='absolute inset-0 bg-linear-to-r from-cyan-600 to-blue-600 opacity-0 group-hover:opacity-100 transition-opacity duration-300'></div>
+              </a>
+
+              <a
+                href={CV} target='_blank' rel='noopener noreferrer'
+                download
+                className={`inline-flex items-center justify-center gap-2 font-semibold py-3 sm:py-4 px-8 sm:px-10 rounded-lg border transition-all duration-300 hover:scale-105 ${isDark ? 'border-white/20 bg-white/5 text-white hover:bg-white/10' : 'border-slate-300 bg-white text-slate-900 hover:bg-slate-50'}`}
+              >
+                <i className='fas fa-download'></i>
+                Download My CV
+              </a>
+            </div>
           </div>
 
         </div>
