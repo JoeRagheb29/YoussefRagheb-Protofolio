@@ -11,12 +11,16 @@ function Services() {
 
   useEffect(() => {
     const observer = new IntersectionObserver((entries) => {
+      const newlyVisible = []
       entries.forEach((entry) => {
         if (entry.isIntersecting) {
-          const index = parseInt(entry.target.dataset.index);
-          setAnimatedIndices((prev) => [...new Set([...prev, index])]);
+          newlyVisible.push(parseInt(entry.target.dataset.index, 10))
+          observer.unobserve(entry.target)
         }
-      });
+      })
+      if (newlyVisible.length > 0) {
+        setAnimatedIndices((prev) => [...new Set([...prev, ...newlyVisible])])
+      }
     }, { threshold: 0.1 });
 
     const elements = document.querySelectorAll('.service-card');
@@ -29,10 +33,10 @@ function Services() {
     <div id='services' className={`${isDark ? 'bg-slate-950 text-white' : 'bg-white text-slate-900'} py-12 sm:py-20 px-4 sm:px-8 transition-colors duration-300`}>
       <div className='max-w-7xl mx-auto'>
         <h2 className={`text-3xl sm:text-4xl lg:text-5xl font-bold text-center mb-2 sm:mb-4 animate-fadeInDown ${isDark ? 'text-white' : 'text-slate-900'}`}>Services</h2>
-        <p className={`text-center text-sm sm:text-base mb-12 sm:mb-16 animate-fadeInDown ${isDark ? 'text-gray-400' : 'text-slate-600'}`} style={{animationDelay: '0.2s'}}>What I bring to the table.</p>
+        <p className={`text-center text-sm sm:text-base mb-12 sm:mb-16 animate-fadeInDown ${isDark ? 'text-gray-400' : 'text-slate-600'}`} style={{animationDelay: '0.08s'}}>What I bring to the table.</p>
         
         {/* Main Service Guarantee */}
-        <div className={`border rounded-lg p-4 sm:p-6 lg:p-8 mb-12 sm:mb-16 hover-lift group transition-all duration-500 animate-slideInLeft ${isDark ? 'border-blue-600' : 'border-blue-500'}`}>
+        <div className={`border rounded-lg p-4 sm:p-6 lg:p-8 mb-12 sm:mb-16 hover-lift group animate-slideInLeft ${isDark ? 'border-blue-600' : 'border-blue-500'}`}>
           <div className='flex flex-col sm:flex-row items-start gap-3 sm:gap-4'>
             <span className='text-3xl sm:text-4xl shrink-0 group-hover:scale-125 transition-transform duration-300 group-hover:rotate-12'>🛡️</span>
             <div className='w-full'>
@@ -52,14 +56,14 @@ function Services() {
             <div 
               key={index} 
               data-index={index}
-              className={`service-card border rounded-lg p-4 sm:p-6 lg:p-8 transition-all duration-700 hover-lift group ${
+              className={`service-card border rounded-lg p-4 sm:p-6 lg:p-8 hover-lift group ${
                 isDark ? 'border-slate-700 hover:border-blue-500' : 'border-slate-200 hover:border-blue-600'
               } ${
                 animatedIndices.includes(index)
                   ? 'animate-scaleUp'
                   : 'opacity-0'
               }`}
-              style={{animationDelay: `${index * 0.15}s`}}
+              style={{animationDelay: `${index * 0.07}s`}}
             >
               <div className='text-3xl sm:text-4xl mb-3 sm:mb-4 group-hover:scale-150 group-hover:rotate-12 transition-transform duration-300 inline-block'>{service.icon}</div>
               <h3 className={`text-base sm:text-lg lg:text-xl font-bold mb-3 sm:mb-4 transition-colors ${isDark ? 'group-hover:text-blue-400' : 'group-hover:text-blue-600'}`}>{service.title}</h3>

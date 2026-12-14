@@ -17,10 +17,10 @@ function Certificates() {
           <p className={`text-sm sm:text-base ${isDark ? 'text-gray-400' : 'text-slate-600'}`}>Courses, hackathons, and programs I've completed.</p>
         </div>
         
-        <div className='grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6 lg:gap-8 animate-fadeInDown' style={{animationDelay: '0.2s'}}>
+        <div className='grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6 lg:gap-8 animate-fadeInDown' style={{animationDelay: '0.08s'}}>
           {certificates.map((cert, index) => (
-            <div key={`${cert.title}-${index}`} className={`border rounded-lg overflow-hidden transition group flex flex-col animate-fadeInDown ${isDark ? 'border-slate-700 hover:border-blue-500' : 'border-slate-200 hover:border-blue-600'}`}>
-              <img className='image object-cover text-xs font-semibold text-gray-500' src={cert.image} alt={cert.title} />              
+            <div key={`${cert.title}-${index}`} className={`border rounded-lg overflow-hidden hover-lift group flex flex-col animate-fadeInDown ${isDark ? 'border-slate-700 hover:border-blue-500' : 'border-slate-200 hover:border-blue-600'}`}>
+              <img className='image object-cover text-xs font-semibold text-gray-500' src={cert.image} alt={cert.title} loading='lazy' decoding='async' />              
               <div className={`discription p-4 sm:p-5 lg:p-6 flex flex-col grow ${isDark ? 'bg-slate-900' : 'bg-slate-50'}`}>
                 <h3 className={`text-base sm:text-lg font-bold mb-1 sm:mb-2 ${isDark ? 'text-white' : 'text-slate-900'}`}>{cert.title}</h3>
                 <p className={`text-sm mb-2 sm:mb-3 ${isDark ? 'text-blue-400' : 'text-blue-600'}`}>{cert.organization}</p>

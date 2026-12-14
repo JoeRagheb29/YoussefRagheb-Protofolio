@@ -52,12 +52,18 @@ body {
   left: 0;
 }
 
-/* Smooth transitions for all interactive elements */
+/* Targeted fast transitions for interactive elements (avoids expensive transition: all) */
 button,
 a,
 input,
 textarea {
-  transition: all 0.3s ease-in-out;
+  transition:
+    color 0.2s ease,
+    background-color 0.2s ease,
+    border-color 0.2s ease,
+    opacity 0.2s ease,
+    transform 0.2s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.2s ease;
 }
 
 /* ==================== ANIMATIONS ==================== */
@@ -76,7 +82,7 @@ textarea {
 }
 
 .animate-fadeInDown {
-  animation: fadeInDown 0.8s ease-out forwards;
+  animation: fadeInDown 0.45s cubic-bezier(0.22, 1, 0.36, 1) forwards;
 }
 
 /* Glow pulse animation */
@@ -134,40 +140,40 @@ textarea {
 @keyframes slideInLeft {
   from {
     opacity: 0;
-    transform: translateX(-50px);
+    transform: translate3d(-40px, 0, 0);
   }
 
   to {
     opacity: 1;
-    transform: translateX(0);
+    transform: translate3d(0, 0, 0);
   }
 }
 
 @keyframes slideInRight {
   from {
     opacity: 0;
-    transform: translateX(50px);
+    transform: translate3d(40px, 0, 0);
   }
 
   to {
     opacity: 1;
-    transform: translateX(0);
+    transform: translate3d(0, 0, 0);
   }
 }
 
 .animate-slideInLeft {
-  animation: slideInLeft 0.8s ease-out forwards;
+  animation: slideInLeft 0.45s cubic-bezier(0.22, 1, 0.36, 1) forwards;
 }
 
 .animate-slideInRight {
-  animation: slideInRight 0.8s ease-out forwards;
+  animation: slideInRight 0.45s cubic-bezier(0.22, 1, 0.36, 1) forwards;
 }
 
 /* Scale up animation */
 @keyframes scaleUp {
   from {
     opacity: 0;
-    transform: scale(0.9);
+    transform: scale(0.93);
   }
 
   to {
@@ -177,29 +183,29 @@ textarea {
 }
 
 .animate-scaleUp {
-  animation: scaleUp 0.6s ease-out forwards;
+  animation: scaleUp 0.42s cubic-bezier(0.22, 1, 0.36, 1) forwards;
 }
 
 /* Bounce in animation */
 @keyframes bounceIn {
   0% {
     opacity: 0;
-    transform: translateY(28px) scale(0.94);
+    transform: translate3d(0, 22px, 0) scale(0.95);
   }
 
   65% {
     opacity: 1;
-    transform: translateY(-4px) scale(1.01);
+    transform: translate3d(0, -3px, 0) scale(1.01);
   }
 
   100% {
     opacity: 1;
-    transform: translateY(0) scale(1);
+    transform: translate3d(0, 0, 0) scale(1);
   }
 }
 
 .animate-bounceIn {
-  animation: bounceIn 0.7s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  animation: bounceIn 0.48s cubic-bezier(0.22, 1, 0.36, 1) forwards;
 }
 
 /* Rotate animation */
@@ -279,7 +285,10 @@ textarea {
 
 /* Hover lift effect */
 .hover-lift {
-  transition: all 0.3s ease;
+  transition:
+    transform 0.22s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.22s ease,
+    box-shadow 0.22s ease;
 }
 
 .hover-lift:hover {

@@ -10,13 +10,19 @@ function Skills() {
 
   useEffect(() => {
     const observer = new IntersectionObserver((entries) => {
+      const updates = {}
+      let hasNew = false
       entries.forEach((entry) => {
         if (entry.isIntersecting) {
-          const skillId = entry.target.dataset.skillId;
-          setAnimatedSkills((prev) => ({ ...prev, [skillId]: true }));
+          updates[entry.target.dataset.skillId] = true
+          hasNew = true
+          observer.unobserve(entry.target)
         }
-      });
-    }, { threshold: 0.2 });
+      })
+      if (hasNew) {
+        setAnimatedSkills((prev) => ({ ...prev, ...updates }))
+      }
+    }, { threshold: 0.15 });
 
     const elements = document.querySelectorAll('.skill-bar');
     elements.forEach((el) => observer.observe(el));
@@ -30,14 +36,14 @@ function Skills() {
     <div id='skills' className={`${isDark ? 'bg-slate-950 text-white' : 'bg-white text-slate-900'} py-12 sm:py-20 px-4 sm:px-8 transition-colors duration-300`}>
       <div className='max-w-7xl mx-auto'>
         <h2 className={`text-3xl sm:text-4xl lg:text-5xl font-bold text-center mb-2 sm:mb-4 animate-fadeInDown ${isDark ? 'text-white' : 'text-slate-900'}`}>Skills</h2>
-        <p className={`text-center ${isDark ? 'text-gray-400' : 'text-slate-600'} text-sm sm:text-base mb-12 sm:mb-16 animate-fadeInDown`} style={{animationDelay: '0.2s'}}>Technologies & concepts I work with daily.</p>
+        <p className={`text-center ${isDark ? 'text-gray-400' : 'text-slate-600'} text-sm sm:text-base mb-12 sm:mb-16 animate-fadeInDown`} style={{animationDelay: '0.08s'}}>Technologies & concepts I work with daily.</p>
         
         <div className='grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6 lg:gap-8'>
           {skillCategories.map((category, idx) => (
             <div 
               key={idx} 
-              className={`border ${isDark ? 'border-slate-700 hover:border-blue-500' : 'border-slate-200 hover:border-blue-600'} rounded-lg p-4 sm:p-6 lg:p-8 hover-lift group transition-all duration-500 animate-scaleUp`}
-              style={{animationDelay: `${idx * 0.15}s`}}
+              className={`border ${isDark ? 'border-slate-700 hover:border-blue-500' : 'border-slate-200 hover:border-blue-600'} rounded-lg p-4 sm:p-6 lg:p-8 hover-lift group animate-scaleUp`}
+              style={{animationDelay: `${idx * 0.07}s`}}
             >
               <div className='flex items-center gap-2 sm:gap-3 mb-4 sm:mb-6'>
                 <span className='text-2xl sm:text-3xl group-hover:scale-125 transition-transform duration-300'>{category.icon}</span>
@@ -73,9 +79,10 @@ function Skills() {
                       </div>
                       <div className={`w-full rounded-full h-2 overflow-hidden ${isDark ? 'bg-slate-800' : 'bg-slate-200'}`}>
                         <div 
-                          className='bg-linear-to-r from-blue-500 to-cyan-500 h-2 rounded-full transition-all duration-1000 ease-out'
+                          className='bg-linear-to-r from-blue-500 to-cyan-500 h-2 rounded-full origin-left transition-transform duration-500 ease-out'
                           style={{ 
-                            width: isAnimated ? `${skill.percentage}%` : '0%'
+                            width: `${skill.percentage}%`,
+                            transform: isAnimated ? 'scaleX(1)' : 'scaleX(0)',
                           }}
                         ></div>
                       </div>

@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { useTheme } from '../context/useTheme'
 import '../index.css'
 import '@fortawesome/fontawesome-free/css/all.css'
@@ -17,28 +17,44 @@ const NAV_ITEMS = [
 function Navbar() {
   const [isOpenMenu, setIsOpenMenu] = useState(false)
   const [isHere, setIsHere] = useState('Home')
-  const [scrollProgress, setScrollProgress] = useState(0)
+  const progressBarRef = useRef(null)
   const { isDark, toggleTheme } = useTheme()
 
   useEffect(() => {
-    const updateScroll = () => {
+    let rafId = 0
+
+    const updateBar = () => {
+      rafId = 0
+      if (!progressBarRef.current) return
       const scrollTop = window.scrollY
       const docHeight = document.documentElement.scrollHeight - window.innerHeight
-      setScrollProgress(docHeight > 0 ? Math.min(100, (scrollTop / docHeight) * 100) : 0)
+      const ratio = docHeight > 0 ? Math.min(1, Math.max(0, scrollTop / docHeight)) : 0
+      progressBarRef.current.style.transform = `scaleX(${ratio.toFixed(4)})`
     }
 
-    updateScroll()
-    window.addEventListener('scroll', updateScroll, { passive: true })
-    return () => window.removeEventListener('scroll', updateScroll)
+    const onScroll = () => {
+      if (!rafId) {
+        rafId = requestAnimationFrame(updateBar)
+      }
+    }
+
+    updateBar()
+    window.addEventListener('scroll', onScroll, { passive: true })
+    window.addEventListener('resize', onScroll, { passive: true })
+    return () => {
+      window.removeEventListener('scroll', onScroll)
+      window.removeEventListener('resize', onScroll)
+      if (rafId) cancelAnimationFrame(rafId)
+    }
   }, [])
 
   return (
     <header
       className={`${
         isDark
-          ? 'bg-slate-950/90 text-white border-slate-800'
-          : 'bg-white/90 text-slate-900 border-slate-200'
-      } relative py-4 px-6 border-b sticky top-0 z-40 backdrop-blur-md transition-colors duration-300`}
+          ? 'bg-slate-950/95 text-white border-slate-800'
+          : 'bg-white/95 text-slate-900 border-slate-200'
+      } relative py-4 px-6 border-b sticky top-0 z-40 backdrop-blur-sm transition-colors duration-200`}
     >
       <nav className='max-w-7xl mx-auto flex items-center'>
         <a
@@ -46,7 +62,7 @@ function Navbar() {
           onClick={() => setIsHere('Home')}
           className={`animate-slideInLeft logo text-2xl font-extrabold tracking-tight ${
             isDark ? 'text-blue-400 hover:text-cyan-400' : 'text-blue-600 hover:text-blue-800'
-          } transition-colors duration-300 cursor-pointer transform hover:scale-110`}
+          } cursor-pointer transform hover:scale-110`}
         >
           YR<span className='text-cyan-400'>.</span>
         </a>
@@ -56,7 +72,7 @@ function Navbar() {
           {NAV_ITEMS.map((item, idx) => (
             <li
               key={item.label}
-              className={`animate-fadeInDown nav-item cursor-pointer transition-all duration-300 relative group ${
+              className={`animate-fadeInDown nav-item cursor-pointer relative group ${
                 isHere === item.label
                   ? isDark
                     ? 'text-blue-400 font-semibold'
@@ -66,7 +82,7 @@ function Navbar() {
                     : 'text-slate-700 hover:text-blue-600'
               }`}
               onClick={() => setIsHere(item.label)}
-              style={{ animationDelay: `${0.08 + idx * 0.05}s` }}
+              style={{ animationDelay: `${0.02 + idx * 0.025}s` }}
             >
               <a href={item.href}>{item.label}</a>
             </li>
@@ -77,7 +93,7 @@ function Navbar() {
         <div className='animate-slideInRight flex items-center gap-4 ml-auto'>
           <button
             onClick={toggleTheme}
-            className={`transition-all duration-300 text-xl hover:scale-125 ${
+            className={`text-xl hover:scale-125 ${
               isDark
                 ? 'text-yellow-400 hover:text-yellow-300'
                 : 'text-slate-600 hover:text-slate-900'
@@ -89,7 +105,7 @@ function Navbar() {
           </button>
 
           <button
-            className={`md:hidden transition-colors hover:scale-125 ${
+            className={`md:hidden hover:scale-125 ${
               isDark ? 'text-white hover:text-blue-400' : 'text-slate-900 hover:text-blue-600'
             }`}
             onClick={() => setIsOpenMenu((p) => !p)}
@@ -104,21 +120,21 @@ function Navbar() {
         </div>
       </nav>
 
-      {/* Glowing scroll-progress laser line along the bottom of the Navbar */}
+      {/* GPU-composited scroll-progress laser line (zero React re-renders, zero layout reflows) */}
       <div aria-hidden='true' className='pointer-events-none absolute bottom-0 left-0 h-0.5 w-full overflow-hidden'>
         <div
-          className='h-full transition-[width] duration-150 ease-out'
+          ref={progressBarRef}
+          className='h-full w-full origin-left'
           style={{
-            width: `${scrollProgress}%`,
+            transform: 'scaleX(0)',
             background: 'linear-gradient(90deg, #3b82f6, #06b6d4)',
-            boxShadow: '0 0 10px rgba(6, 182, 212, 0.7)',
           }}
         />
       </div>
 
       {/* Mobile sliding menu */}
       <div
-        className={`md:hidden fixed top-0 right-0 h-screen w-64 transform transition-transform duration-300 z-50 ${
+        className={`md:hidden fixed top-0 right-0 h-screen w-64 transform transition-transform duration-200 z-50 ${
           isDark
             ? `bg-slate-900 shadow-lg shadow-blue-500/20 ${isOpenMenu ? 'translate-x-0' : 'translate-x-full'}`
             : `bg-slate-100 shadow-lg shadow-blue-300/20 ${isOpenMenu ? 'translate-x-0' : 'translate-x-full'}`
@@ -130,7 +146,7 @@ function Navbar() {
               YR<span className='text-cyan-400'>.</span>
             </div>
             <button
-              className={`cursor-pointer transition-colors hover:scale-125 ${
+              className={`cursor-pointer hover:scale-125 ${
                 isDark ? 'text-white hover:text-blue-400' : 'text-slate-900 hover:text-blue-600'
               }`}
               onClick={() => setIsOpenMenu(false)}
@@ -144,7 +160,7 @@ function Navbar() {
             {NAV_ITEMS.map((item) => (
               <li
                 key={item.label}
-                className={`nav-item cursor-pointer transition-all duration-300 px-3 py-2 rounded-lg ${
+                className={`nav-item cursor-pointer px-3 py-2 rounded-lg ${
                   isHere === item.label
                     ? isDark
                       ? 'bg-blue-500/20 text-blue-400 font-semibold'
