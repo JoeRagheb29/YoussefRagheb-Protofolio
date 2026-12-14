@@ -23,7 +23,7 @@ const FLOATING_BADGES = [
     delay: '0.3s',
   },
   {
-    label: 'Node.js & FastAPI',
+    label: 'Laravel PHP & Node.js',
     icon: 'fas fa-bolt',
     iconColor: 'text-amber-400',
     position: '-left-2 sm:-left-9 bottom-8 sm:bottom-12',

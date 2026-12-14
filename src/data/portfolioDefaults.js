@@ -38,9 +38,8 @@ export const DEFAULT_PORTFOLIO = {
       icon: '💻',
       skills: [
         { name: 'React & Next.js', percentage: 92 },
-        { name: 'Angular & RxJS', percentage: 85 },
-        { name: 'TypeScript', percentage: 88 },
-        { name: 'JavaScript (ES6+)', percentage: 92 },
+        { name: 'Angular & RxJS', percentage: 80 },
+        { name: 'JavaScript (ES6+), TypeScript', percentage: 92 },
         { name: 'Tailwind CSS & SASS', percentage: 92 },
         { name: 'HTML5 & CSS3', percentage: 95 },
       ],
@@ -50,10 +49,11 @@ export const DEFAULT_PORTFOLIO = {
       icon: '🖥️',
       skills: [
         { name: 'Node.js & Express.js', percentage: 88 },
-        { name: 'FastAPI (Python)', percentage: 85 },
-        { name: 'Spring Boot (Java)', percentage: 80 },
+        { name: 'Laravel (PHP)', percentage: 85 },
+        { name: 'Firebase & Cloud Functions', percentage: 80 },
         { name: 'PostgreSQL & SQLite', percentage: 85 },
         { name: 'MongoDB & Cloud Firestore', percentage: 85 },
+
       ],
     },
     {
@@ -83,14 +83,14 @@ export const DEFAULT_PORTFOLIO = {
       description: 'Engineered a zoneless Angular 22 app with Signals, lazy-loaded modules, and strict TypeScript across RxJS pipelines. Prevented concurrent write race conditions via 3 Cloud Firestore atomic transactions for likes, 1-per-user ratings, and comments, and offloaded media uploads with Cloudinary direct browser uploads and Material 3.',
       tags: ['Angular 22', 'Signals', 'TypeScript', 'RxJS', 'Material 3', 'Tailwind CSS', 'Firebase', 'Cloudinary'],
       image: simmer,
-      href: '',
+      href: 'https://simmer-fb83e.web.app/recipes',
     },
     {
       title: 'NAZAMHA ERP System (DEPI Graduation Project)',
       description: 'Architected a 21-table PostgreSQL (Neon) ERP schema across 4 departments (HR, Inventory, Sales, Organization) maintaining sub-100ms multi-table joins. Secured 50+ FastAPI REST endpoints via a centralized RBAC & Authentication framework and built 35+ reusable React & Tailwind CSS components cutting UI render times by ~35%.',
       tags: ['React', 'Tailwind CSS', 'Python', 'FastAPI', 'PostgreSQL', 'RBAC'],
       image: nazamhaErp,
-      href: '',
+      href: 'https://github.com/JoeRagheb29/ERP_System_Frontend/',
     },
     {
       title: 'Apartments Hub – Apartments Rental Platform',
