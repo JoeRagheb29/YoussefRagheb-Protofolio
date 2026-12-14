@@ -1,4 +1,5 @@
 import Navbar from './layout/Navbar'
+import SideRails from './layout/SideRails'
 import Container from './layout/Container'
 import Footer from './layout/Footer'
 import { ThemeProvider } from './context/ThemeContext'
@@ -15,6 +16,7 @@ function App() {
         ) : (
           <>
             <Navbar />
+            <SideRails />
             <Container />
             <Footer />
           </>
