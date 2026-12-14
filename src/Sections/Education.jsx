@@ -1,16 +1,11 @@
 import React from 'react'
 import { useTheme } from '../context/useTheme'
+import { usePortfolioContent } from '../context/usePortfolioContent'
 
 function Education() {
   const { isDark } = useTheme()
-  const education = [
-    {
-      degree: "Bachelor of Computer Science",
-      school: "Ain Shams University",
-      date: "Expected Graduation: 2027",
-      icon: "🎓"
-    }
-  ]
+  const { content } = usePortfolioContent()
+  const education = content.education
 
   return (
     <div id='education' className={`${isDark ? 'bg-slate-950 text-white' : 'bg-white text-slate-900'} py-12 sm:py-20 px-4 sm:px-8 transition-colors duration-300`}>
@@ -20,7 +15,7 @@ function Education() {
         
         <div className='space-y-4 sm:space-y-6'>
           {education.map((edu, index) => (
-            <div key={index} className={`border rounded-lg p-4 sm:p-6 lg:p-8 flex flex-col sm:flex-row items-start gap-4 sm:gap-6 ${isDark ? 'border-slate-700' : 'border-slate-200'}`}>
+            <div key={`${edu.degree}-${index}`} className={`border rounded-lg p-4 sm:p-6 lg:p-8 flex flex-col sm:flex-row items-start gap-4 sm:gap-6 ${isDark ? 'border-slate-700' : 'border-slate-200'}`}>
               <div className='text-3xl sm:text-4xl shrink-0'>{edu.icon}</div>
               <div className='w-full'>
                 <h3 className={`text-lg sm:text-xl lg:text-2xl font-bold mb-1 sm:mb-2 ${isDark ? 'text-white' : 'text-slate-900'}`}>{edu.degree}</h3>

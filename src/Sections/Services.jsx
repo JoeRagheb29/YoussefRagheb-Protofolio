@@ -1,8 +1,12 @@
 import React, { useState, useEffect } from 'react'
 import { useTheme } from '../context/useTheme'
+import { usePortfolioContent } from '../context/usePortfolioContent'
 
 function Services() {
   const { isDark } = useTheme()
+  const { content } = usePortfolioContent()
+  const services = content.services
+  const guarantee = content.serviceGuarantee
   const [animatedIndices, setAnimatedIndices] = useState([]);
 
   useEffect(() => {
@@ -19,25 +23,7 @@ function Services() {
     elements.forEach((el) => observer.observe(el));
 
     return () => observer.disconnect();
-  }, []);
-
-  const services = [
-    {
-      title: "Front-End Development",
-      description: "Pixel-perfect, responsive interfaces built with React and modern CSS.",
-      icon: "🖥️"
-    },
-    {
-      title: "Back-End Development",
-      description: "Robust APIs and server logic powered by Node.js and Express.",
-      icon: "⚙️"
-    },
-    {
-      title: "Full-Stack Applications",
-      description: "End-to-end solutions from database design to deployment.",
-      icon: "🏗️"
-    }
-  ]
+  }, [services.length]);
 
   return (
     <div id='services' className={`${isDark ? 'bg-slate-950 text-white' : 'bg-white text-slate-900'} py-12 sm:py-20 px-4 sm:px-8 transition-colors duration-300`}>
@@ -51,10 +37,10 @@ function Services() {
             <span className='text-3xl sm:text-4xl shrink-0 group-hover:scale-125 transition-transform duration-300 group-hover:rotate-12'>🛡️</span>
             <div className='w-full'>
               <h3 className='text-lg sm:text-xl lg:text-2xl font-bold mb-2 sm:mb-3 group-hover:text-blue-400 transition-colors'>
-                The Ragheb Guarantee: <span className='text-blue-500'>Created by Hand, Maintained for Success.</span>
+                {guarantee.title}
               </h3>
               <p className={`text-sm sm:text-base group-hover:transition-colors ${isDark ? 'text-gray-400 group-hover:text-gray-300' : 'text-slate-600 group-hover:text-slate-700'}`}>
-                Every line of code is written by me from scratch — no bloated templates, no shortcuts. To ensure your peace of mind, I offer <span className={`font-bold ${isDark ? 'text-white' : 'text-slate-900'}`}>3 free maintenance sessions</span> for every initial project to ensure everything runs perfectly as you grow.
+                {guarantee.description}
               </p>
             </div>
           </div>

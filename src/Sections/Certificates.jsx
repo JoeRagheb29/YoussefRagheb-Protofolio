@@ -1,51 +1,11 @@
 import React from 'react'
 import { useTheme } from '../context/useTheme'
-import NTIcer from '../assets/NTI.jpeg'
-import NASAcer from '../assets/NASA.jpeg'
-import Innovacer from '../assets/innovaEgypt.jpeg'
-import Sprintcer from '../assets/sprints.jpeg'
-import AIcer from '../assets/GenerativeAI.jpeg'
+import { usePortfolioContent } from '../context/usePortfolioContent'
 
 function Certificates() {
   const { isDark } = useTheme()
-  const certificates = [
-    {
-      title: "NASA Space Apps Cairo Hackathon 2024",
-      organization: "NASA, IEEE Egypt Section",
-      description: "Certificate of Appreciation for participation in the 10th Edition of NASA Space Apps Cairo Hackathon 2024, tackling real-world challenges through innovation and teamwork.",
-      tags: ["Hackathon", "Innovation", "Teamwork"],
-      image: NASAcer
-    },
-    {
-      title: "NTI Cybersecurity Academy",
-      organization: "NTI, INTRA, EG-CERT",
-      description: "Successfully completed the Cybersecurity Academy (Undergraduate Level) – 2025. 60 technical hours covering network security, threat analysis, and incident response.",
-      tags: ["Cybersecurity", "60 hrs", "Undergraduate"],
-      image: NTIcer
-
-    },
-    {
-      title: "InnovEgypt Program",
-      organization: "ITIDA, TIEC",
-      description: "Completed a 45-hour training course on innovation and entrepreneurship, culminating in a final project for a potential startup.",
-      tags: ["Innovation", "Entrepreneurship", "45 hrs"],
-      image: Innovacer
-    },
-    {
-      title: "Sprints × Microsoft Summer Camp",
-      organization: "Sprints, Microsoft",
-      description: "Certificate for the successful completion of the Sprints × Microsoft Summer Camp – Web Development track with a 40-hour learning workload.",
-      tags: ["Web Development", "Microsoft", "40 hrs"],
-      image: Sprintcer
-    },
-    {
-      title: "Career Essentials in Generative AI",
-      organization: "LinkedIn Learning, Microsoft",
-      description: "Completed the Career Essentials in Generative AI learning path covering Microsoft Copilot, Generative AI, and Responsible AI principles.",
-      tags: ["Generative AI", "Microsoft Copilot", "Responsible AI"],
-      image: AIcer
-    }
-  ]
+  const { content } = usePortfolioContent()
+  const certificates = content.certificates
 
   return (
     <div id='certificates' className={`${isDark ? 'bg-slate-950 text-white' : 'bg-white text-slate-900'} py-12 sm:py-20 px-4 sm:px-8 transition-colors duration-300`}>
@@ -59,7 +19,7 @@ function Certificates() {
         
         <div className='grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6 lg:gap-8 animate-fadeInDown' style={{animationDelay: '0.2s'}}>
           {certificates.map((cert, index) => (
-            <div key={index} className={`border rounded-lg overflow-hidden transition group flex flex-col animate-fadeInDown ${isDark ? 'border-slate-700 hover:border-blue-500' : 'border-slate-200 hover:border-blue-600'}`}>
+            <div key={`${cert.title}-${index}`} className={`border rounded-lg overflow-hidden transition group flex flex-col animate-fadeInDown ${isDark ? 'border-slate-700 hover:border-blue-500' : 'border-slate-200 hover:border-blue-600'}`}>
               <img className='image object-cover text-xs font-semibold text-gray-500' src={cert.image} alt={cert.title} />              
               <div className={`discription p-4 sm:p-5 lg:p-6 flex flex-col grow ${isDark ? 'bg-slate-900' : 'bg-slate-50'}`}>
                 <h3 className={`text-base sm:text-lg font-bold mb-1 sm:mb-2 ${isDark ? 'text-white' : 'text-slate-900'}`}>{cert.title}</h3>

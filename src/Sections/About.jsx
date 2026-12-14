@@ -1,8 +1,11 @@
 import React, { useState, useEffect } from 'react'
 import { useTheme } from '../context/useTheme'
+import { usePortfolioContent } from '../context/usePortfolioContent'
 
 function About() {
   const { isDark } = useTheme()
+  const { content } = usePortfolioContent()
+  const storyPoints = content.about
   const [animatedIndices, setAnimatedIndices] = useState([]);
 
   useEffect(() => {
@@ -19,30 +22,7 @@ function About() {
     elements.forEach((el) => observer.observe(el));
 
     return () => observer.disconnect();
-  }, []);
-
-  const storyPoints = [
-    {
-      title: "The Spark",
-      icon: "💡",
-      description: "Fascinated by how computers work behind the scenes since childhood — always asking 'how?' and 'why?'"
-    },
-    {
-      title: "The Beginning",
-      icon: "📖",
-      description: "Started at Web Zero School, discovering the joy of hand-coding web pages from scratch."
-    },
-    {
-      title: "The Growth",
-      icon: "📈",
-      description: "Leveled up through government-sponsored programs like NTI and DEPI, mastering Front-End development with React."
-    },
-    {
-      title: "The Present",
-      icon: "🚀",
-      description: "Now crafting full-stack solutions, combining creative design with robust backend architecture."
-    }
-  ]
+  }, [storyPoints.length]);
 
   return (
     <div id='about' className={`${isDark ? 'bg-slate-950 text-white' : 'bg-white text-slate-900'} py-12 sm:py-20 px-4 sm:px-8 transition-colors duration-300`}>
@@ -53,7 +33,7 @@ function About() {
         <div className='space-y-4 sm:space-y-6 relative'>
           {storyPoints.map((point, index) => (
             <div 
-              key={index} 
+              key={`${point.title}-${index}`}
               data-index={index}
               className={`story-card border ${isDark ? 'border-slate-700' : 'border-slate-200'} rounded-lg p-4 sm:p-6 lg:p-8 hover-lift group transition-all duration-700 ${
                 animatedIndices.includes(index) 

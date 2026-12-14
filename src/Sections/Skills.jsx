@@ -1,9 +1,12 @@
 import React, { useState, useEffect } from 'react'
 import { useTheme } from '../context/useTheme'
+import { usePortfolioContent } from '../context/usePortfolioContent'
 
 function Skills() {
   const { isDark } = useTheme()
+  const { content } = usePortfolioContent()
   const [animatedSkills, setAnimatedSkills] = useState({});
+  const skillCount = content.skills.reduce((total, category) => total + category.skills.length, 0)
 
   useEffect(() => {
     const observer = new IntersectionObserver((entries) => {
@@ -19,42 +22,9 @@ function Skills() {
     elements.forEach((el) => observer.observe(el));
 
     return () => observer.disconnect();
-  }, []);
+  }, [skillCount]);
 
-  const skillCategories = [
-    {
-      title: "Frontend Development",
-      icon: "💻",
-      skills: [
-        { name: "HTML", percentage: 95 },
-        { name: "CSS", percentage: 90 },
-        { name: "JavaScript", percentage: 90 },
-        { name: "jQuery", percentage: 80 },
-        { name: "React.js", percentage: 92 },
-        { name: "TypeScript", percentage: 85 }
-      ]
-    },
-    {
-      title: "Backend Development",
-      icon: "🖥️",
-      skills: [
-        { name: "Node.js", percentage: 85 },
-        { name: "MongoDB", percentage: 80 },
-        { name: "PostgreSQL", percentage: 75 },
-      ]
-    },
-    {
-      title: "CS Fundamentals",
-      icon: "⚙️",
-      skills: [
-        { name: "Structured Programming", percentage: 90 },
-        { name: "OOP", percentage: 88 },
-        { name: "Data Structures & Algorithms", percentage: 85 },
-        { name: "Computer Architecture", percentage: 80 },
-        { name: "Operating Systems", percentage: 78 }
-      ]
-    }
-  ]
+  const skillCategories = content.skills
 
   return (
     <div id='skills' className={`${isDark ? 'bg-slate-950 text-white' : 'bg-white text-slate-900'} py-12 sm:py-20 px-4 sm:px-8 transition-colors duration-300`}>
