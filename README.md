@@ -1,18 +1,39 @@
-# React + Vite
+# Youssef Ragheb Portfolio
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+## Owner dashboard
 
-Currently, two official plugins are available:
+Open `/admin` to manage the portfolio. The dashboard can edit the home introduction, about story, education, skills, services, projects, certificates, and contact links. Changes are saved remotely and appear on the public portfolio; the current portfolio content remains available as a fallback until Supabase is connected.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+Project and certificate images should be public image URLs. The built-in entries continue to use the image assets already in this repository.
 
-## React Compiler
+## One-time Supabase setup
 
-The React Compiler is enabled on this template. See [this documentation](https://react.dev/learn/react-compiler) for more information.
+1. Create a Supabase project.
+2. In **Project Settings → API**, copy the Project URL and the **publishable** key (or legacy anon/public key). Do not put a `service_role` key in this frontend.
+3. Add `VITE_SUPABASE_URL` and `VITE_SUPABASE_PUBLISHABLE_KEY` from `.env.example` to `.env.local` (or `.env`) without removing any existing environment variables. Add the same variables to your hosting provider's environment settings before deploying.
+4. In Supabase **Authentication → Users**, create your private owner account. Disable public sign-ups in the Auth settings so visitors cannot register.
+5. In Supabase **SQL Editor**, run [`supabase/portfolio-dashboard.sql`](./supabase/portfolio-dashboard.sql).
+6. In **Authentication → Users**, copy your account UUID. In the SQL Editor, run:
 
-Note: This will impact Vite dev & build performances.
+   ```sql
+   insert into public.portfolio_admins (user_id)
+   values ('YOUR_AUTH_USER_UUID');
+   ```
 
-## Expanding the ESLint configuration
+7. Restart the Vite development server, open `/admin`, and sign in with the owner account.
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+The database row-level security rules allow public visitors to read portfolio content but only accounts explicitly listed in `portfolio_admins` to change it. Do not add any other account to that table unless you want to grant it editing access.
+
+## Local development
+
+```sh
+npm install
+npm run dev
+```
+
+## Checks
+
+```sh
+npm run lint
+npm run build
+```
