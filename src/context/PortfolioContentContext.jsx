@@ -3,6 +3,38 @@ import { DEFAULT_PORTFOLIO } from '../data/portfolioDefaults'
 import { PortfolioContentContext } from './PortfolioContentDefinition'
 import { supabase } from '../../supabase/supabase'
 
+const localAssets = Object.entries(
+  import.meta.glob('../assets/*', { eager: true, import: 'default' })
+)
+
+function fixAssetUrl(url) {
+  if (typeof url !== 'string' || !/^\/(src\/)?assets\//.test(url)) return url
+  const match = localAssets.find(([path]) => {
+    const name = path.split('/').pop().replace(/\.[^.]+$/, '')
+    return url.includes(`/${name}.`) || url.includes(`/${name}-`)
+  })
+  return match ? match[1] : url
+}
+
+function normalizeSection(value, fromDb = false) {
+  if (!Array.isArray(value)) {
+    if (!value || typeof value !== 'object') return value
+    return {
+      ...value,
+      ...(value.image ? { image: fixAssetUrl(value.image) } : {}),
+      ...(value.cvUrl ? { cvUrl: fixAssetUrl(value.cvUrl) } : {}),
+    }
+  }
+
+  return value
+    .map((item, i) => ({
+      createdAt: fromDb ? i : value.length - i,
+      ...item,
+      ...(item.image ? { image: fixAssetUrl(item.image) } : {}),
+    }))
+    .sort((a, b) => b.createdAt - a.createdAt)
+}
+
 export function PortfolioContentProvider({ children }) {
   const [content, setContent] = useState(DEFAULT_PORTFOLIO)
   const [session, setSession] = useState(null)
@@ -47,10 +79,10 @@ export function PortfolioContentProvider({ children }) {
           return
         }
 
-        setContent((current) => ({
-          ...current,
-          ...Object.fromEntries((data ?? []).map((row) => [row.section, row.content])),
-        }))
+        const loaded = Object.fromEntries(
+          (data ?? []).map((row) => [row.section, normalizeSection(row.content, true)])
+        )
+        setContent((current) => ({ ...current, ...loaded }))
         setContentLoading(false)
       })
       .catch((error) => {
@@ -93,11 +125,12 @@ export function PortfolioContentProvider({ children }) {
     },
     async saveSection(section, sectionContent) {
       if (!supabase) throw new Error('Supabase is not configured.')
+      const ordered = normalizeSection(sectionContent, false)
       const { error } = await supabase
         .from('portfolio_content')
-        .upsert({ section, content: sectionContent }, { onConflict: 'section' })
+        .upsert({ section, content: ordered }, { onConflict: 'section' })
       if (error) throw error
-      setContent((current) => ({ ...current, [section]: sectionContent }))
+      setContent((current) => ({ ...current, [section]: ordered }))
     },
   }), [content, contentError, contentLoading, session, sessionLoading])
 

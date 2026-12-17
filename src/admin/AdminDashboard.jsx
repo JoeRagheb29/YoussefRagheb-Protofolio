@@ -85,7 +85,10 @@ function fieldValue(value, type) {
 }
 
 function emptyRecord(section) {
-  return Object.fromEntries(section.fields.map(({ key, type }) => [key, type === 'tags' || type === 'skills' || type === 'links' ? [] : '']))
+  return {
+    ...Object.fromEntries(section.fields.map(({ key, type }) => [key, type === 'tags' || type === 'skills' || type === 'links' ? [] : ''])),
+    createdAt: Date.now(),
+  }
 }
 
 function readImageAsDataUrl(file) {
@@ -257,12 +260,14 @@ export default function AdminDashboard() {
   const [error, setError] = useState('')
   const [notice, setNotice] = useState('')
   const [busy, setBusy] = useState(false)
+  const [confirmIndex, setConfirmIndex] = useState(null)
   const activeSection = SECTIONS.find((section) => section.key === activeKey)
   const sourceValue = content[activeKey]
   const [draft, setDraft] = useState(sourceValue)
 
   useEffect(() => {
     setDraft(sourceValue)
+    setConfirmIndex(null)
   }, [activeKey, sourceValue])
 
   useEffect(() => {
@@ -297,8 +302,14 @@ export default function AdminDashboard() {
     setDraft((current) => current.map((record, recordIndex) => recordIndex === index ? { ...record, [key]: value } : record))
   }
 
-  const addRecord = () => setDraft((current) => [...current, emptyRecord(activeSection)])
-  const removeRecord = (index) => setDraft((current) => current.filter((_, recordIndex) => recordIndex !== index))
+  const addRecord = () => {
+    setConfirmIndex(null)
+    setDraft((current) => [emptyRecord(activeSection), ...(current ?? [])])
+  }
+  const removeRecord = (index) => {
+    setConfirmIndex(null)
+    setDraft((current) => current.filter((_, recordIndex) => recordIndex !== index))
+  }
 
   const handleSave = async () => {
     const records = activeSection.mode === 'single' ? [draft] : draft
@@ -403,7 +414,7 @@ export default function AdminDashboard() {
           <div className='mb-5 flex flex-wrap items-end justify-between gap-3'>
             <div>
               <h2 className='text-2xl font-bold'>{activeSection.label}</h2>
-              <p className='mt-1 text-sm text-slate-400'>Add or update content here; changes are saved to your live portfolio.</p>
+              <p className='mt-1 text-sm text-slate-400'>Add or update content here (ordered newest to oldest); changes are saved to your live portfolio.</p>
             </div>
             {activeSection.mode !== 'single' && <button className={buttonClass} onClick={addRecord}>+ Add {activeSection.label.replace(/s$/, '')}</button>}
           </div>
@@ -420,10 +431,24 @@ export default function AdminDashboard() {
           ) : (
             <div className='space-y-4'>
               {(draft ?? []).map((record, index) => (
-                <article key={`${activeKey}-${index}`} className='rounded-xl border border-slate-800 bg-slate-900 p-4 sm:p-6'>
-                  <div className='mb-4 flex items-center justify-between'>
-                    <h3 className='font-semibold text-white'>{record.title || `New item ${index + 1}`}</h3>
-                    <button onClick={() => removeRecord(index)} className='rounded-lg px-3 py-1.5 text-sm text-red-300 hover:bg-red-950/60'>Remove</button>
+                <article key={`${activeKey}-${record.createdAt ?? index}`} className='rounded-xl border border-slate-800 bg-slate-900 p-4 sm:p-6'>
+                  <div className='mb-4 flex flex-wrap items-center justify-between gap-2'>
+                    <h3 className='font-semibold text-white'>{record.title || record.degree || `New item ${index + 1}`}</h3>
+                    {confirmIndex === index ? (
+                      <div className='flex items-center gap-2 rounded-lg border border-red-800/70 bg-red-950/40 px-2.5 py-1'>
+                        <span className='text-xs text-red-200'>Delete this item?</span>
+                        <button type='button' onClick={() => removeRecord(index)} className='rounded bg-red-600 px-2.5 py-1 text-xs font-semibold text-white hover:bg-red-500'>
+                          Yes, remove
+                        </button>
+                        <button type='button' onClick={() => setConfirmIndex(null)} className='rounded px-2 py-1 text-xs text-slate-300 hover:bg-slate-800'>
+                          Cancel
+                        </button>
+                      </div>
+                    ) : (
+                      <button type='button' onClick={() => setConfirmIndex(index)} className='rounded-lg px-3 py-1.5 text-sm text-red-300 hover:bg-red-950/60'>
+                        Remove
+                      </button>
+                    )}
                   </div>
                   <div className='grid gap-4 sm:grid-cols-2'>
                     <RecordFields section={activeSection} record={record} onChange={(key, value) => updateRecord(index, key, value)} />

@@ -6,7 +6,7 @@ function Skills() {
   const { isDark } = useTheme()
   const { content } = usePortfolioContent()
   const [animatedSkills, setAnimatedSkills] = useState({});
-  const skillCount = content.skills.reduce((total, category) => total + category.skills.length, 0)
+  const skillCategories = content.skills
 
   useEffect(() => {
     const observer = new IntersectionObserver((entries) => {
@@ -28,9 +28,7 @@ function Skills() {
     elements.forEach((el) => observer.observe(el));
 
     return () => observer.disconnect();
-  }, [skillCount]);
-
-  const skillCategories = content.skills
+  }, [skillCategories]);
 
   return (
     <div id='skills' className={`${isDark ? 'bg-slate-950 text-white' : 'bg-white text-slate-900'} py-12 sm:py-20 px-4 sm:px-8 transition-colors duration-300`}>

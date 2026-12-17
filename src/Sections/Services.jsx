@@ -27,7 +27,7 @@ function Services() {
     elements.forEach((el) => observer.observe(el));
 
     return () => observer.disconnect();
-  }, [services.length]);
+  }, [services]);
 
   return (
     <div id='services' className={`${isDark ? 'bg-slate-950 text-white' : 'bg-white text-slate-900'} py-12 sm:py-20 px-4 sm:px-8 transition-colors duration-300`}>

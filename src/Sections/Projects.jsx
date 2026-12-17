@@ -26,7 +26,7 @@ function Projects() {
     elements.forEach((el) => observer.observe(el));
 
     return () => observer.disconnect();
-  }, [projects.length]);
+  }, [projects]);
 
   return (
     <div id='projects' className={`${isDark ? 'bg-slate-950 text-white' : 'bg-white text-slate-900'} py-12 sm:py-20 px-4 sm:px-8 transition-colors duration-300`}>
